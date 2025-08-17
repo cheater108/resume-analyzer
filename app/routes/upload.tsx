@@ -36,7 +36,7 @@ const Upload = () => {
         const imageFile = await convertPdfToImage(file);
         if (!imageFile) return setStatusText("Error: Failed to convert pdf to image.");
         if (imageFile.error) {
-            console.log(imageFile);
+            console.log(imageFile.error);
             return setStatusText("Error: Failed to convert pdf to image.");
         }
 
@@ -77,7 +77,8 @@ const Upload = () => {
         await kv.set(`resume:${uuid}`, JSON.stringify(data));
 
         setStatusText("Analysis complete, redirecting...");
-        console.log(data)
+        // console.log(data);
+        navigate(`/resume/${uuid}`);
     }
 
     const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
